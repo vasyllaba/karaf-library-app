@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ua.nix.laba.library</groupId>
+        <artifactId>library-app</artifactId>
+        <version>1.1.2</version>
+    </parent>
+
+    <artifactId>library-jms</artifactId>
+    <packaging>bundle</packaging>
+    <name>Library JMS</name>
+
+    <properties>
+        <activemq.version>5.16.6</activemq.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>ua.nix.laba.library</groupId>
+            <artifactId>library-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>javax.jms</groupId>
+            <artifactId>javax.jms-api</artifactId>
+            <version>2.0.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-client</artifactId>
+            <version>${activemq.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
+                        <Bundle-Version>${project.version}</Bundle-Version>
+                        <Export-Package>
+                            ua.nix.laba.library.jms.*;version="${project.version}"
+                        </Export-Package>
+                        <Import-Package>
+                            ua.nix.laba.library.api.*;version="${project.version}",
+                            javax.jms,
+                            com.fasterxml.jackson.core,
+                            com.fasterxml.jackson.databind,
+                            com.fasterxml.jackson.annotation,
+                            com.fasterxml.jackson.datatype.jsr310,
+                            org.apache.activemq,
+                            org.apache.activemq.command,
+                            !java.*,
+                            *
+                        </Import-Package>
+                        <Embed-Dependency>jackson-datatype-jsr310</Embed-Dependency>
+                        <Meta-Persistence>OSGI-INF/blueprint/blueprint.xml</Meta-Persistence>
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

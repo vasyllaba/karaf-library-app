@@ -1,0 +1,35 @@
+feature:install http
+feature:install http-whiteboard
+feature:install aries-blueprint
+feature:repo-add mvn:org.apache.cxf.karaf/apache-cxf/3.5.7/xml/features
+feature:install -v cxf
+feature:install cxf-jaxrs
+feature:install scheduler
+
+bundle:install -s mvn:javax.jms/javax.jms-api/2.0.1
+
+bundle:install -s mvn:io.netty/netty-common/4.0.56.Final
+bundle:install -s mvn:io.netty/netty-buffer/4.0.56.Final
+bundle:install -s mvn:io.netty/netty-transport/4.0.56.Final
+bundle:install -s mvn:io.netty/netty-codec/4.0.56.Final
+bundle:install -s  mvn:io.netty/netty-handler/4.0.56.Final
+
+bundle:install -s wrap:mvn:com.google.guava/guava/16.0.1
+bundle:install -s wrap:mvn:io.dropwizard.metrics/metrics-core/3.2.6
+
+bundle:install -s mvn:com.datastax.cassandra/cassandra-driver-core/3.6.0
+
+bundle:install -s mvn:com.fasterxml.jackson.core/jackson-core/2.13.0
+bundle:install -s mvn:com.fasterxml.jackson.core/jackson-databind/2.13.0
+bundle:install -s mvn:com.fasterxml.jackson.core/jackson-annotations/2.13.0
+bundle:install -s mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/2.13.0
+
+feature:repo-add mvn:org.apache.activemq/activemq-karaf/5.16.6/xml/features --url
+feature:install activemq-client
+
+bundle:install -s mvn:ua.nix.laba.library/library-api/1.1.2
+bundle:install -s mvn:ua.nix.laba.library/library-persistence/1.1.2
+bundle:install -s mvn:ua.nix.laba.library/library-jms/1.1.2
+bundle:install -s mvn:ua.nix.laba.library/library-core/1.1.2
+bundle:install -s mvn:ua.nix.laba.library/library-rest/1.1.2
+bundle:install -s mvn:ua.nix.laba.library/library-scheduler/1.1.2

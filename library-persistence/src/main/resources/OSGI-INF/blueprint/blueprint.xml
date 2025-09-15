@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blueprint xmlns="http://www.osgi.org/xmlns/blueprint/v1.0.0"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:cm="http://aries.apache.org/blueprint/xmlns/blueprint-cm/v1.1.0"
+           xsi:schemaLocation="
+           http://www.osgi.org/xmlns/blueprint/v1.0.0
+           http://www.osgi.org/xmlns/blueprint/v1.0.0/blueprint.xsd
+           http://aries.apache.org/blueprint/xmlns/blueprint-cm/v1.1.0
+           http://aries.apache.org/blueprint/xmlns/blueprint-cm/v1.1.0/blueprint-cm-1.1.0.xsd">
+
+    <cm:property-placeholder persistent-id="ua.nix.laba.library.persistence.cassandra"
+                             update-strategy="reload">
+        <cm:default-properties>
+            <cm:property name="cassandra.contactPoints" value="localhost"/>
+            <cm:property name="cassandra.port" value="9042"/>
+            <cm:property name="cassandra.keyspace" value="library_ks"/>
+        </cm:default-properties>
+    </cm:property-placeholder>
+
+    <bean id="cassandraConfig"
+          class="ua.nix.laba.library.persistence.config.CassandraConfig"
+          init-method="init"
+          destroy-method="destroy">
+        <property name="contactPoints" value="${cassandra.contactPoints}"/>
+        <property name="port" value="${cassandra.port}"/>
+        <property name="keyspace" value="${cassandra.keyspace}"/>
+    </bean>
+
+    <bean id="bookDao"
+          class="ua.nix.laba.library.persistence.dao.impl.BookDaoImpl"
+          init-method="init">
+        <property name="cassandraConfig" ref="cassandraConfig"/>
+    </bean>
+
+    <bean id="readerDao"
+          class="ua.nix.laba.library.persistence.dao.impl.ReaderDaoImpl"
+          init-method="init">
+        <property name="cassandraConfig" ref="cassandraConfig"/>
+    </bean>
+
+    <bean id="loanDao"
+          class="ua.nix.laba.library.persistence.dao.impl.LoanDaoImpl"
+          init-method="init">
+        <property name="cassandraConfig" ref="cassandraConfig"/>
+    </bean>
+
+    <service ref="bookDao" interface="ua.nix.laba.library.api.dao.BookDao"/>
+    <service ref="readerDao" interface="ua.nix.laba.library.api.dao.ReaderDao"/>
+    <service ref="loanDao" interface="ua.nix.laba.library.api.dao.LoanDao"/>
+
+</blueprint>

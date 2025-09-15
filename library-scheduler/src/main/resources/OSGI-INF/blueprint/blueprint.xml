@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blueprint xmlns="http://www.osgi.org/xmlns/blueprint/v1.0.0">
+
+    <reference id="loanService" interface="ua.nix.laba.library.api.service.LoanService"/>
+
+    <bean id="overdueLoanCheckerTask" class="ua.nix.laba.library.scheduler.OverdueLoanCheckTask">
+        <property name="loanService" ref="loanService"/>
+    </bean>
+
+    <service interface="java.lang.Runnable" ref="overdueLoanCheckerTask">
+        <service-properties>
+            <entry key="scheduler.expression" value="0 */5 * * * ?"/>
+            <entry key="scheduler.name" value="overdue-loan-checker"/>
+        </service-properties>
+    </service>
+</blueprint>

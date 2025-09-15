@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<features name="library-app-feature-1.0-SNAPSHOT" xmlns="http://karaf.apache.org/xmlns/features/v1.4.0">
+
+    <repository>mvn:org.apache.cxf.karaf/apache-cxf/3.5.7/xml/features</repository>
+    <repository>mvn:org.apache.aries.jpa.features/jpa-features/2.7.0/xml/features</repository>
+
+    <feature name="library-project" description="My Library Project" version="1.0-SNAPSHOT">
+
+        <feature prerequisite="false" dependency="false">http</feature>
+        <feature prerequisite="false" dependency="false">http-whiteboard</feature>
+        <feature prerequisite="false" dependency="false">aries-blueprint</feature>
+        <feature prerequisite="false" dependency="false">cxf</feature>
+        <feature prerequisite="false" dependency="false">jpa</feature>
+
+        <bundle start-level="80">mvn:io.netty/netty-common/4.0.56.Final</bundle>
+        <bundle start-level="80">mvn:io.netty/netty-buffer/4.0.56.Final</bundle>
+        <bundle start-level="80">mvn:io.netty/netty-transport/4.0.56.Final</bundle>
+        <bundle start-level="80">mvn:io.netty/netty-codec/4.0.56.Final</bundle>
+        <bundle start-level="80">mvn:io.netty/netty-handler/4.0.56.Final</bundle>
+
+        <bundle start-level="80">wrap:mvn:com.google.guava/guava/16.0.1</bundle>
+        <bundle start-level="80">wrap:mvn:io.dropwizard.metrics/metrics-core/3.2.6</bundle>
+
+        <bundle start-level="80">mvn:com.datastax.cassandra/cassandra-driver-core/3.6.0</bundle>
+
+        <bundle start-level="80">mvn:ua.nix.laba.library/library-api/1.0-SNAPSHOT</bundle>
+        <bundle start-level="80">mvn:ua.nix.laba.library/library-persistence/1.0-SNAPSHOT</bundle>
+        <bundle start-level="80">mvn:ua.nix.laba.library/library-core/1.0-SNAPSHOT</bundle>
+        <bundle start-level="80">mvn:ua.nix.laba.library/library-rest/1.0-SNAPSHOT</bundle>
+
+    </feature>
+</features>

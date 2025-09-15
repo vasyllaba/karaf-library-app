@@ -1,0 +1,74 @@
+services:
+  cassandra:
+    image: cassandra:4.0
+    container_name: library-cassandra
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=LibraryCluster
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_NUM_TOKENS=256
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./docker/cassandra/init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - library-network
+    healthcheck:
+      test: [ "CMD-SHELL", "cqlsh -e 'describe cluster'" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  cassandra-init:
+    image: cassandra:4.0
+    container_name: library-cassandra-init
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    volumes:
+      - ./docker/cassandra/schema.cql:/schema.cql
+    networks:
+      - library-network
+    command: >
+      bash -c "
+      echo 'Waiting for Cassandra to be ready...' &&
+      sleep 10 &&
+      cqlsh cassandra -f /schema.cql &&
+      echo 'Database schema created successfully!'
+      "
+    restart: "no"
+
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    container_name: library-activemq
+    ports:
+      - "61616:61616"  # JMS port
+      - "8161:8161"    # Web console
+    environment:
+      - ACTIVEMQ_CONFIG_NAME=amq
+      - ACTIVEMQ_DATA_DIRECTORY=/data/activemq
+      - ACTIVEMQ_CONFIG_DEFAULTACCOUNT=false
+    volumes:
+      - activemq_data:/data/activemq
+      - ./docker/activemq/activemq.xml:/opt/apache-activemq/conf/activemq.xml
+    networks:
+      - library-network
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -f http://localhost:8161/admin/ || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  cassandra_data:
+    driver: local
+  activemq_data:
+    driver: local
+
+networks:
+  library-network:
+    driver: bridge
